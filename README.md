@@ -57,8 +57,6 @@ The project addresses the following problems:
 ## **🧰 TECHNOLOGIES USED**
 
 - Java
-- Java Swing
-- Java AWT
 - Java Development Kit (JDK 17 or later)
 - Git and GitHub
 
@@ -159,9 +157,9 @@ The project addresses the following problems:
 
 **COURSE:** OOP101 – Object-Oriented Programming
 
-**SECTION:** [Insert Section]
+**SECTION:** [BSIT-2112]
 
-**INSTITUTION:** [Insert Institution]
+**INSTITUTION:** [Batangas State University - The National Engineering University]
 
 ---
 
