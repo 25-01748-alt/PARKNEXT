@@ -111,23 +111,23 @@ The project addresses the following problems:
 
 ### USER / DRIVER INTERFACE
 
-![User / Driver Registration](./screenshots/user-driver-registration.png)
+![User / Driver Registration](./Screenshots/user-driver-registration.png)
 
 ### **PARKING SLOT AVAILABILITY**
 
-_Add screenshot here._
+![Parking slot availability](./Screenshots/parking-slot-availability.png)
 
 ### **PARKING RESERVATION**
 
-_Add screenshot here._
+![Parking reservation](./Screenshots/Parking-reservation.png)
 
 ### **ADMINISTRATOR DASHBOARD**
 
-_Add screenshot here._
+![Administrator](./Screenshots/Administrator.png)
 
 ### **PARKING HISTORY AND SUMMARY**
 
-_Add screenshot here._
+![Parking summary](./Screenshots/Parking-summarry.png)
 
 ## **⚠️ KNOWN LIMITATIONS**
 
