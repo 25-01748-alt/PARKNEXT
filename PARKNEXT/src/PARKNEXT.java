@@ -617,8 +617,12 @@ class ParkingManager {
 
     public List<Reservation> getReservationsForVehicle(Vehicle vehicle) {
         List<Reservation> result = new ArrayList<>();
-        for (Reservation r : reservations) {
-            if (r.getVehicle() == vehicle) {
+        if (vehicle == null) {
+            return result;
+        }
+        for (int i = reservations.size() - 1; i >= 0; i--) {
+            Reservation r = reservations.get(i);
+            if (r.getVehicle().getPlateNumber().equalsIgnoreCase(vehicle.getPlateNumber())) {
                 result.add(r);
             }
         }
@@ -1116,6 +1120,8 @@ class ParkNextGUI extends JPanel {
             }
             Reservation r = manager.reserveSlot(v, s.getSlotNumber());
             refreshAll();
+            vehicleBox.setSelectedItem(v);
+            refreshMyReservations();
             setStatus("Reserved slot " + s.getSlotNumber() + " for " + v.getPlateNumber() + ".");
             JOptionPane.showMessageDialog(this,
                     "Reservation confirmed!\n\nReservation ID: " + r.getReservationId()
