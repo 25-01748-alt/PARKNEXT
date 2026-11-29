@@ -178,7 +178,7 @@ The project addresses the following problems:
   <br><br>
   <em>Making Parking Slot Reservation Simple, Organized, and Efficient.</em>
   <br><br>
-  <strong>DEVELOPED BY PARKNEXT – TEAM PROJECT</strong>
+  <strong>DEVELOPED BY ERROR 404 – TEAM PROJECT</strong>
   <br>
   <strong>OOP101 | OBJECT-ORIENTED PROGRAMMING</strong>
 </p>
