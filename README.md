@@ -107,27 +107,29 @@ The project addresses the following problems:
 8. The PARKNEXT application window should appear.
 9. Select either Administrator or User / Driver mode to start using the system.
 
-## **🖼️ SAMPLE SCREENSHOTS**
+
+## 🖼️ SAMPLE SCREENSHOTS
 
 ### USER / DRIVER INTERFACE
 
-![User / Driver Registration](./Screenshots/user-driver-registration.png)
+![User / Driver Registration](./screenshots/user-driver-registration.png)
 
-### **PARKING SLOT AVAILABILITY**
+### PARKING SLOT AVAILABILITY
 
-![Parking slot availability](./Screenshots/parking-slot-availability.png)
+![Parking slot availability](./screenshots/Parking-slot-availability.png)
 
-### **PARKING RESERVATION**
+### PARKING RESERVATION
 
-![Parking reservation](./Screenshots/Parking-reservation.png)
+![Parking reservation](./screenshots/Parking-reservation.png)
 
-### **ADMINISTRATOR DASHBOARD**
+### ADMINISTRATOR DASHBOARD
 
-![Administrator](./Screenshots/Administrator.png)
+![Administrator](./screenshots/Administrator.png)
 
-### **PARKING HISTORY AND SUMMARY**
+### PARKING HISTORY AND SUMMARY
 
-![Parking summary](./Screenshots/Parking-summarry.png)
+![Parking summary](./screenshots/Parking-summarry.png)
+
 
 ## **⚠️ KNOWN LIMITATIONS**
 
