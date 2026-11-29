@@ -157,9 +157,9 @@ The project addresses the following problems:
 
 **COURSE:** OOP101 – Object-Oriented Programming
 
-**SECTION:** [BSIT-2112]
+**SECTION:** BSIT-2112
 
-**INSTITUTION:** [Batangas State University - The National Engineering University]
+**INSTITUTION:** Batangas State University - The National Engineering University
 
 ---
 
