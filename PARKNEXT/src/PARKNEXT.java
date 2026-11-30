@@ -21,7 +21,7 @@ class ParkingException extends Exception {
     }
 }
 
-abstract class User {
+class User {
 
     private final String userId;
     private String name;
@@ -50,75 +50,9 @@ abstract class User {
         this.contactDetails = contactDetails;
     }
 
-    public String getDetails() {
-        return userId + " - " + name + " (" + getUserType() + ")";
-    }
-
-    public abstract String getUserType();
-
-    public abstract String displayDetails();
-
     @Override
     public String toString() {
-        return name + " (" + getUserType() + ")";
-    }
-}
-
-@SuppressWarnings("unused")
-class Student extends User {
-
-    private final String studentNumber;
-
-    public Student(String userId, String name, String contactDetails, String studentNumber) {
-        super(userId, name, contactDetails);
-        this.studentNumber = studentNumber;
-    }
-
-    @Override
-    public String getUserType() {
-        return "Student";
-    }
-
-    @Override
-    public String displayDetails() {
-        return getDetails() + " | Student No.: " + studentNumber + " | Contact: " + getContactDetails();
-    }
-}
-
-class Employee extends User {
-
-    private final String employeeId;
-
-    public Employee(String userId, String name, String contactDetails, String employeeId) {
-        super(userId, name, contactDetails);
-        this.employeeId = employeeId;
-    }
-
-    @Override
-    public String getUserType() {
-        return "Employee";
-    }
-
-    @Override
-    public String displayDetails() {
-        return getDetails() + " | Employee ID: " + employeeId + " | Contact: " + getContactDetails();
-    }
-}
-
-class GeneralUser extends User {
-
-    public GeneralUser(String userId, String name, String contactDetails) {
-        super(userId, name, contactDetails);
-    }
-
-    @Override
-    public String getUserType() {
-        return "User";
-    }
-
-    @Override
-    public String displayDetails() {
-        return getDetails() + " | Contact: " + getContactDetails();
+        return name;
     }
 }
 
@@ -152,8 +86,6 @@ abstract class Vehicle {
         return makeBrand;
     }
 
-    public abstract String displayVehicleType();
-
     @Override
     public String toString() {
         return plateNumber + " - " + owner.getName() + " (" + vehicleType + ")";
@@ -166,22 +98,12 @@ class Car extends Vehicle {
         super(plateNumber, "Car", owner, makeBrand);
     }
 
-    @Override
-    public String displayVehicleType() {
-        return "Car";
-    }
-
 }
 
 class Motorcycle extends Vehicle {
 
     public Motorcycle(String plateNumber, User owner, String makeBrand) {
         super(plateNumber, "Motorcycle", owner, makeBrand);
-    }
-
-    @Override
-    public String displayVehicleType() {
-        return "Motorcycle";
     }
 
 }
@@ -234,10 +156,6 @@ class ParkingSlot {
 
     public boolean accepts(Vehicle vehicle) {
         return slotType.equals(vehicle.getVehicleType());
-    }
-
-    public String displaySlot() {
-        return slotNumber + " [" + slotType + "] - " + status.getLabel();
     }
 
     @Override
@@ -353,11 +271,6 @@ class Reservation {
         return time == null ? "-" : time.format(FORMAT);
     }
 
-    public String displayReservation() {
-        return reservationId + " | " + vehicle.getPlateNumber() + " | " + user.getName()
-                + " | Slot " + slot.getSlotNumber() + " | " + status.getLabel()
-                + " | Reserved: " + formatTime(reservationDate);
-    }
 }
 
 class ParkingManager {
@@ -396,7 +309,7 @@ class ParkingManager {
             throw new ParkingException("Please enter a slot number.");
         }
         slotNumber = slotNumber.trim().toUpperCase();
-        if (!slotType.equals("Car") && !slotType.equals("Motorcycle")) {
+        if (!"Car".equals(slotType) && !"Motorcycle".equals(slotType)) {
             throw new ParkingException("Slot type must be Car or Motorcycle.");
         }
         if (findSlot(slotNumber) != null) {
@@ -409,6 +322,10 @@ class ParkingManager {
     }
 
     public void removeSlot(String slotNumber) throws ParkingException {
+        if (slotNumber == null || slotNumber.trim().isEmpty()) {
+            throw new ParkingException("Please select a valid slot.");
+        }
+        slotNumber = slotNumber.trim();
         for (int i = 0; i < slotCount; i++) {
             if (parkingSlots[i].getSlotNumber().equalsIgnoreCase(slotNumber)) {
                 if (!parkingSlots[i].isAvailable()) {
@@ -453,10 +370,11 @@ class ParkingManager {
     public Vehicle registerVehicle(String name, String contact,
             String vehicleType, String plate, String makeBrand)
             throws ParkingException {
-        name = name.trim();
-        contact = contact.trim();
-        plate = plate.trim().toUpperCase();
-        makeBrand = makeBrand.trim();
+        name = name == null ? "" : name.trim();
+        contact = contact == null ? "" : contact.trim();
+        vehicleType = vehicleType == null ? "" : vehicleType.trim();
+        plate = plate == null ? "" : plate.trim().toUpperCase();
+        makeBrand = makeBrand == null ? "" : makeBrand.trim();
 
         if (name.isEmpty()) {
             throw new ParkingException("Please enter the user's full name.");
@@ -470,6 +388,9 @@ class ParkingManager {
         if (makeBrand.isEmpty()) {
             throw new ParkingException("Please enter the vehicle make/brand.");
         }
+        if (!"Car".equals(vehicleType) && !"Motorcycle".equals(vehicleType)) {
+            throw new ParkingException("Please select a valid vehicle type.");
+        }
         if (findVehicle(plate) != null) {
             throw new ParkingException("Plate number " + plate + " is already registered.");
         }
@@ -477,7 +398,7 @@ class ParkingManager {
         User owner = findUserByNameAndContact(name, contact);
         if (owner == null) {
             String userId = String.format("U%03d", nextUserNo++);
-            owner = new GeneralUser(userId, name, contact);
+            owner = new User(userId, name, contact);
             users.add(owner);
         } else {
             owner.updateDetails(name, contact);
@@ -589,7 +510,13 @@ class ParkingManager {
     }
 
     public List<Reservation> searchReservation(String keyword) {
+        if (keyword == null) {
+            keyword = "";
+        }
         String key = keyword.trim().toLowerCase();
+        if (key.isEmpty()) {
+            return getReservations();
+        }
         List<Reservation> result = new ArrayList<>();
         for (Reservation r : reservations) {
             if (r.getReservationId().toLowerCase().contains(key)
@@ -805,6 +732,7 @@ class ParkNextGUI extends JPanel {
         roleLabel.setForeground(Color.WHITE);
         roleLabel.setFont(roleLabel.getFont().deriveFont(Font.BOLD, 13f));
 
+        // PARKNEXT has only two modes: Administrator and User / Driver.
         modeSelector = new JComboBox<>(new String[]{"Administrator", "User / Driver"});
         modeSelector.setSelectedIndex(driverMode ? 1 : 0);
         modeSelector.addActionListener(e -> changeMode());
@@ -1018,7 +946,7 @@ class ParkNextGUI extends JPanel {
             JOptionPane.showMessageDialog(this,
                     "Registration successful!\n\nUser ID: " + v.getOwner().getUserId()
                     + "\nPlate: " + v.getPlateNumber()
-                    + "\nVehicle: " + v.displayVehicleType()
+                    + "\nVehicle: " + v.getVehicleType()
                     + "\nMake/Brand: " + v.getMakeBrand(),
                     "PARKNEXT", JOptionPane.INFORMATION_MESSAGE);
         } catch (ParkingException ex) {
